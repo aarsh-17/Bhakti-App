@@ -17,19 +17,18 @@ export default function Home() {
   }, []);
 
   // 🔍 search function
-  const handleSearch = (query) => {
+  const handleSearch = async (query) => {
     if (!query) {
       setFilteredSongs(songs);
       return;
     }
 
-    const filtered = songs.filter((song) =>
-      song.title.toLowerCase().includes(query.toLowerCase()) ||
-      song.artist.toLowerCase().includes(query.toLowerCase()) ||
-      song.deity?.toLowerCase().includes(query.toLowerCase())
-    );
-
-    setFilteredSongs(filtered);
+    try {
+      const res = await API.get(`/bhajans/search?q=${query}`);
+      setFilteredSongs(res.data);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (

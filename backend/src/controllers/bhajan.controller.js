@@ -23,6 +23,28 @@ export const upload = async (req, res) => {
   res.json(bhajan);
 };
 
+export const searchBhajans = async (req, res) => {
+  const { q } = req.query;
+
+  if (!q) return res.json([]);
+
+  const textResults = await Bhajan.find(
+    { $text: { $search: q } },
+    { score: { $meta: "textScore" } }
+  ).sort({ score: { $meta: "textScore" } });
+
+  if (textResults.length > 0) {
+    return res.json(textResults);
+  }
+
+  // fallback
+  const regexResults = await Bhajan.find({
+    title: { $regex: q, $options: "i" }
+  }).limit(10);
+
+  res.json(regexResults);
+};
+
 export const stream = async (req, res) => {
   const bhajan = await Bhajan.findById(req.params.id);
 

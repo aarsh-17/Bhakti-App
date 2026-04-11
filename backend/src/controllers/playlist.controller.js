@@ -20,6 +20,7 @@ export const addSong = async (req, res) => {
 };
 
 export const getUserPlaylists = async (req, res) => {
-  const playlists = await Playlist.find({ user: req.user.id });
+  const playlists = await Playlist.find({ user: req.user.id }).populate("bhajans", "title artist audioUrl");
+  
   res.json(playlists);
 };

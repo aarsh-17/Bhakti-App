@@ -1,13 +1,16 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
+  email: { type: String, unique: true, required: true },
+
   name: String,
-  email: { type: String, unique: true },
-  password: String,
-  favoriteDeity: String,
-  likedBhajans: [{ type: mongoose.Schema.Types.ObjectId, ref: "Bhajan" }],
-  history: [{ type: mongoose.Schema.Types.ObjectId, ref: "Bhajan" }],
-  streak: { type: Number, default: 0 }
+  age: Number,
+  gender: String,
+
+  isProfileComplete: { type: Boolean, default: false },
+
+  otp: String,
+  otpExpiry: Date,
 });
 
 export default mongoose.model("User", userSchema);
